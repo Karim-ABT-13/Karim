@@ -3,29 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karim — Web Developer & Founder</title>
+    <title>Karim — Web Developer & Founder of ZIRLEX</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <a href="#" class="logo">
-                <span class="status-dot"></span>
-                <span>Karim.</span>
-            </a>
+    <div class="page-wrapper">
+        <!-- Top Minimal Bar -->
+        <header class="topbar">
+            <a href="#top" class="brand-mark">karim.dev</a>
 
-            <div class="controls">
-                <button id="lang-toggle" class="btn-icon" aria-label="Switch Language">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <div class="toolbar-actions">
+                <button id="lang-toggle" class="tool-btn" type="button" aria-label="Switch language">
                     <span id="lang-label">FR</span>
                 </button>
 
-                <button id="theme-toggle" class="btn-icon theme-btn" aria-label="Toggle Dark Mode">
-                    <svg id="sun-icon" style="display: none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <button id="theme-toggle" class="tool-btn icon-only" type="button" aria-label="Toggle light and dark theme">
+                    <!-- Sun icon (visible in dark mode) -->
+                    <svg id="sun-icon" style="display: none;" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
                         <line x1="12" y1="1" x2="12" y2="3"></line>
                         <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -36,141 +34,78 @@
                         <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
                         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
                     </svg>
-                    <svg id="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Moon icon (visible in light mode) -->
+                    <svg id="moon-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
                 </button>
             </div>
         </header>
 
-        <main>
-            <section class="hero" style="border-top: none;">
-                <div class="hero-badge" data-i18n="availability">Available for freelance & projects</div>
-                <h1 data-i18n="hero_title">Hi, I'm Karim — Web Developer & Founder of ZIRLEX.</h1>
-                <p data-i18n="hero_desc">I build fast, clean, and functional web applications, custom websites, and automation solutions tailored for modern businesses and institutions.</p>
-                
-                <div class="hero-actions">
-                    <a href="#projects" class="btn-primary">
-                        <span data-i18n="btn_work">View Selected Work</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                    </a>
-                    <a href="#contact" class="btn-secondary" data-i18n="btn_contact">Get in Touch</a>
-                </div>
-            </section>
-
-            <section id="projects">
-                <div class="section-header">
-                    <h2 class="section-title" data-i18n="projects_title">Selected Projects</h2>
-                    <span class="section-subtitle">2025 — 2026</span>
-                </div>
-
-                <div class="projects-list">
-                    <a href="#YOUR_LINK_HERE" target="_blank" class="project-card">
-                        <div>
-                            <div class="project-top">
-                                <h3 class="project-title" data-i18n="p1_title">Vocational Training Centers Platform</h3>
-                                <span class="project-link-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </span>
-                            </div>
-                            <p class="project-desc" data-i18n="p1_desc">An informational and administrative web portal designed for vocational training centers, featuring specialty catalogs, student registration guides, and responsive mobile access.</p>
-                        </div>
-                        <div class="project-tags">
-                            <span class="tag">HTML5</span>
-                            <span class="tag">CSS3</span>
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">Responsive UI</span>
-                        </div>
-                    </a>
-
-                    <a href="#YOUR_LINK_HERE" target="_blank" class="project-card">
-                        <div>
-                            <div class="project-top">
-                                <h3 class="project-title" data-i18n="p2_title">ZIRLEX — Digital & AI Agency</h3>
-                                <span class="project-link-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </span>
-                            </div>
-                            <p class="project-desc" data-i18n="p2_desc">Official website for ZIRLEX, showcasing custom web development, Discord & WhatsApp automation bots, and AI integration services with a sleek minimalist aesthetic.</p>
-                        </div>
-                        <div class="project-tags">
-                            <span class="tag">Web Design</span>
-                            <span class="tag">AI Solutions</span>
-                            <span class="tag">Automation Bots</span>
-                            <span class="tag">Brand Identity</span>
-                        </div>
-                    </a>
-
-                    <a href="#YOUR_LINK_HERE" target="_blank" class="project-card placeholder-card">
-                        <div>
-                            <div class="project-top">
-                                <h3 class="project-title" data-i18n="p3_title">Upcoming Project / Custom Template</h3>
-                                <span class="project-link-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </span>
-                            </div>
-                            <p class="project-desc" data-i18n="p3_desc">Reserved space for my next web application or SaaS release. Easily customizable with project details, live demo URL, and tech stack.</p>
-                        </div>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Web App</span>
-                            <span class="tag" data-i18n="tag_soon">In Progress</span>
-                        </div>
-                    </a>
-                </div>
-            </section>
-
-            <section id="skills">
-                <div class="section-header">
-                    <h2 class="section-title" data-i18n="skills_title">Technologies & Focus</h2>
-                </div>
-                <div class="skills-grid">
-                    <span class="skill-pill">HTML5</span>
-                    <span class="skill-pill">CSS3 / Responsive Design</span>
-                    <span class="skill-pill">JavaScript</span>
-                    <span class="skill-pill">Python</span>
-                    <span class="skill-pill">Git & GitHub</span>
-                    <span class="skill-pill">Bots & Automation</span>
-                    <span class="skill-pill">UI/UX Minimalism</span>
-                </div>
-            </section>
-
-            <section id="contact">
-                <div class="contact-box">
-                    <h3 data-i18n="contact_title">Let's build something together.</h3>
-                    <p data-i18n="contact_desc">Have a project in mind or need a modern website for your business? Reach out through any of the platforms below.</p>
-                    
-                    <div class="social-links">
-                        <a href="https://github.com/YOUR_USERNAME" target="_blank" class="social-btn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                            <span>GitHub</span>
-                        </a>
-
-                        <a href="https://x.com/YOUR_USERNAME" target="_blank" class="social-btn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
-                            <span>X (Twitter)</span>
-                        </a>
-
-                        <a href="https://instagram.com/YOUR_USERNAME" target="_blank" class="social-btn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                            <span>Instagram</span>
-                        </a>
-
-                        <a href="mailto:YOUR_EMAIL@example.com" class="social-btn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                            <span>Email</span>
-                        </a>
+        <main id="top">
+            <!-- Intro / Profile Header -->
+            <section class="intro-block">
+                <div class="profile-row">
+                    <img src="avatar.jpg" alt="Karim portrait" class="profile-avatar">
+                    <div class="profile-meta">
+                        <h1 class="display-name" data-i18n="name_heading">Karim</h1>
+                        <p class="role-line" data-i18n="role_line">Web Developer & Founder of ZIRLEX</p>
+                        <nav class="inline-nav">
+                            <a href="#about" data-i18n="nav_about">About</a>
+                            <span>/</span>
+                            <a href="#projects" data-i18n="nav_projects">Projects</a>
+                            <span>/</span>
+                            <a href="#contact" data-i18n="nav_contact">Contact</a>
+                        </nav>
                     </div>
                 </div>
             </section>
-        </main>
 
-        <footer>
-            <span>© 2026 Karim. All rights reserved.</span>
-            <span data-i18n="footer_note">Built with clean code & minimalism.</span>
-        </footer>
-    </div>
+            <!-- 01. About & Interactive Mini Puzzle -->
+            <section id="about" class="doc-section">
+                <div class="section-label" data-i18n="sec_about">01. About Me</div>
 
-    <script src="script.js" defer></script>
-</body>
-</html>
+                <div class="prose-block">
+                    <p class="quote-line" data-i18n="about_p1">&gt; I build web applications, tailored websites, and practical digital tools with a focus on clarity, speed, and real-world utility.</p>
+                    <p data-i18n="about_p2">Through ZIRLEX, I work on web development, bots, and AI-driven workflows while continuously sharpening my engineering skills across frontend craft and Python.</p>
+                    <p data-i18n="about_p3">Outside of shipping code, I spend time training, studying, and testing ideas from scratch.</p>
+                </div>
+
+                <!-- Interactive 3x3 Sliding Tile Mini-Challenge -->
+                <div class="puzzle-widget" aria-label="Interactive tile puzzle">
+                    <div class="puzzle-header">
+                        <span class="puzzle-title" data-i18n="puzzle_label">Quick logic check — order 1 to 8</span>
+                        <button id="puzzle-reset" class="mini-action" type="button" data-i18n="puzzle_shuffle">Shuffle</button>
+                    </div>
+                    <div id="puzzle-board" class="puzzle-board"></div>
+                    <div id="puzzle-status" class="puzzle-status" data-i18n="puzzle_hint">Tap a tile next to the empty space to slide it.</div>
+                </div>
+            </section>
+
+            <!-- 02. Projects (Editorial List Style) -->
+            <section id="projects" class="doc-section">
+                <div class="section-label" data-i18n="sec_projects">02. Projects</div>
+
+                <div class="editorial-list">
+                    <!-- Project 1 -->
+                    <article class="editorial-item">
+                        <div class="item-head">
+                            <h2 class="item-title" data-i18n="p1_title">Vocational Training Centers Platform</h2>
+                            <div class="item-links">
+                                <a href="#YOUR_VOCATIONAL_LINK" target="_blank" rel="noopener noreferrer" data-i18n="link_demo">Live / Link</a>
+                                <span>·</span>
+                                <a href="#YOUR_VOCATIONAL_CODE" target="_blank" rel="noopener noreferrer" data-i18n="link_code">Code</a>
+                            </div>
+                        </div>
+                        <p class="item-desc" data-i18n="p1_desc">Web platform built for vocational training centers to present programs, specializations, schedules, and student information in a structured, mobile-ready interface.</p>
+                        <div class="stack-row">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>Responsive</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="editorial-item
+ 
