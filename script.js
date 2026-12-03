@@ -1,21 +1,22 @@
-// --- 1. Theme Toggle Logic ---
-const themeToggleBtn = document.getElementById('theme-toggle');
+// --- Theme Toggle (Light / Dark) ---
+const themeToggle = document.getElementById('theme-toggle');
 const sunIcon = document.getElementById('sun-icon');
 const moonIcon = document.getElementById('moon-icon');
-const htmlElement = document.documentElement;
+const rootEl = document.documentElement;
 
-const savedTheme = localStorage.getItem('theme') || 'light';
-setTheme(savedTheme);
+const savedTheme = localStorage.getItem('karim_theme') || 'light';
+applyTheme(savedTheme);
 
-themeToggleBtn.addEventListener('click', () => {
-    const currentTheme = htmlElement.getAttribute('data-theme');
-    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
+themeToggle.addEventListener('click', () => {
+    const current = rootEl.getAttribute('data-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    applyTheme(next);
 });
 
-function setTheme(theme) {
-    htmlElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+function applyTheme(theme) {
+    rootEl.setAttribute('data-theme', theme);
+    localStorage.setItem('karim_theme', theme);
+
     if (theme === 'dark') {
         sunIcon.style.display = 'block';
         moonIcon.style.display = 'none';
@@ -25,68 +26,178 @@ function setTheme(theme) {
     }
 }
 
-// --- 2. Bilingual Translation Logic (EN / FR) ---
-const translations = {
+// --- Bilingual Copy (EN / FR) ---
+const copy = {
     en: {
-        availability: "Available for freelance & projects",
-        hero_title: "Hi, I'm Karim — Web Developer & Founder of ZIRLEX.",
-        hero_desc: "I build fast, clean, and functional web applications, custom websites, and automation solutions tailored for modern businesses and institutions.",
-        btn_work: "View Selected Work",
-        btn_contact: "Get in Touch",
-        projects_title: "Selected Projects",
+        name_heading: "Karim",
+        role_line: "Web Developer & Founder of ZIRLEX",
+        nav_about: "About",
+        nav_projects: "Projects",
+        nav_contact: "Contact",
+        sec_about: "01. About Me",
+        about_p1: "> I build web applications, tailored websites, and practical digital tools with a focus on clarity, speed, and real-world utility.",
+        about_p2: "Through ZIRLEX, I work on web development, bots, and AI-driven workflows while continuously sharpening my engineering skills across frontend craft and Python.",
+        about_p3: "Outside of shipping code, I spend time training, studying, and testing ideas from scratch.",
+        puzzle_label: "Quick logic check — order 1 to 8",
+        puzzle_shuffle: "Shuffle",
+        puzzle_hint: "Tap a tile next to the empty space to slide it.",
+        puzzle_solved: "Solved. Clean sequence.",
+        sec_projects: "02. Projects",
         p1_title: "Vocational Training Centers Platform",
-        p1_desc: "An informational and administrative web portal designed for vocational training centers, featuring specialty catalogs, student registration guides, and responsive mobile access.",
-        p2_title: "ZIRLEX — Digital & AI Agency",
-        p2_desc: "Official website for ZIRLEX, showcasing custom web development, Discord & WhatsApp automation bots, and AI integration services with a sleek minimalist aesthetic.",
-        p3_title: "Upcoming Project / Custom Template",
-        p3_desc: "Reserved space for my next web application or SaaS release. Easily customizable with project details, live demo URL, and tech stack.",
-        tag_soon: "In Progress",
-        skills_title: "Technologies & Focus",
-        contact_title: "Let's build something together.",
-        contact_desc: "Have a project in mind or need a modern website for your business? Reach out through any of the platforms below.",
-        footer_note: "Built with clean code & minimalism."
+        p1_desc: "Web platform built for vocational training centers to present programs, specializations, schedules, and student information in a structured, mobile-ready interface.",
+        p2_title: "ZIRLEX",
+        p2_desc: "Digital agency and studio focused on custom web development, Discord and WhatsApp automation bots, and AI integrations.",
+        p3_title: "Next Project Slot (Editable)",
+        p3_desc: "Reserved slot ready to be updated later with your next product, SaaS tool, or client build.",
+        p3_tag1: "Upcoming",
+        p3_tag2: "Customizable",
+        link_demo: "Link",
+        link_code: "Code",
+        sec_contact: "03. Contact",
+        contact_intro: "Open to web development work, collaborations, and new builds.",
+        footer_rights: "© 2026 Karim. All rights reserved."
     },
     fr: {
-        availability: "Disponible pour projets & freelance",
-        hero_title: "Salut, je suis Karim — Développeur Web & Fondateur de ZIRLEX.",
-        hero_desc: "Je conçois des applications web rapides, épurées et fonctionnelles, ainsi que des sites sur mesure et des solutions d'automatisation pour les entreprises et institutions.",
-        btn_work: "Voir mes projets",
-        btn_contact: "Me contacter",
-        projects_title: "Projets Sélectionnés",
+        name_heading: "Karim",
+        role_line: "Développeur Web & Fondateur de ZIRLEX",
+        nav_about: "À propos",
+        nav_projects: "Projets",
+        nav_contact: "Contact",
+        sec_about: "01. À propos",
+        about_p1: "> Je conçois des applications web, des sites sur mesure et des outils numériques utiles avec un accent sur la clarté, la rapidité et l'usage réel.",
+        about_p2: "Avec ZIRLEX, je travaille sur le développement web, les bots et l'automatisation IA tout en développant mes compétences en frontend et en Python.",
+        about_p3: "En dehors du code, je m'entraîne, j'étudie et je teste de nouvelles idées.",
+        puzzle_label: "Mini défi logique — ordonner de 1 à 8",
+        puzzle_shuffle: "Mélanger",
+        puzzle_hint: "Touchez une case adjacente à l'espace vide pour la déplacer.",
+        puzzle_solved: "Résolu. Séquence validée.",
+        sec_projects: "02. Projets",
         p1_title: "Plateforme des Centres de Formation Professionnelle",
-        p1_desc: "Un portail web informatif et administratif conçu pour les centres de formation professionnelle, incluant le catalogue des spécialités, les guides d'inscription et un accès mobile adaptatif.",
-        p2_title: "ZIRLEX — Agence Digitale & IA",
-        p2_desc: "Site officiel de ZIRLEX présentant le développement web sur mesure, les bots d'automatisation Discord & WhatsApp et les solutions d'IA avec un design minimaliste.",
-        p3_title: "Projet à Venir / Modèle Sur Mesure",
-        p3_desc: "Espace réservé pour ma prochaine application web ou solution SaaS. Facilement personnalisable avec les détails du projet et le lien de démonstration.",
-        tag_soon: "En cours",
-        skills_title: "Technologies & Domaines",
-        contact_title: "Construisons quelque chose ensemble.",
-        contact_desc: "Vous avez un projet en tête ou besoin d'un site web moderne pour votre activité ? Contactez-moi via l'une des plateformes ci-dessous.",
-        footer_note: "Conçu avec un code propre et minimaliste."
+        p1_desc: "Plateforme web conçue pour les centres de formation professionnelle afin de présenter les filières, programmes et informations étudiants sur mobile et ordinateur.",
+        p2_title: "ZIRLEX",
+        p2_desc: "Studio et agence numérique spécialisée dans le développement web sur mesure, les bots Discord et WhatsApp et l'intégration de solutions IA.",
+        p3_title: "Prochain Projet (Modifiable)",
+        p3_desc: "Emplacement réservé pour mettre à jour ultérieurement votre prochain produit, outil SaaS ou projet client.",
+        p3_tag1: "À venir",
+        p3_tag2: "Modifiable",
+        link_demo: "Lien",
+        link_code: "Code",
+        sec_contact: "03. Contact",
+        contact_intro: "Disponible pour des projets web, collaborations et nouvelles créations.",
+        footer_rights: "© 2026 Karim. Tous droits réservés."
     }
 };
 
-const langToggleBtn = document.getElementById('lang-toggle');
+const langToggle = document.getElementById('lang-toggle');
 const langLabel = document.getElementById('lang-label');
-let currentLang = localStorage.getItem('lang') || 'en';
+let currentLang = localStorage.getItem('karim_lang') || 'en';
+let solvedFlag = false;
 
-applyLanguage(currentLang);
+applyLang(currentLang);
 
-langToggleBtn.addEventListener('click', () => {
+langToggle.addEventListener('click', () => {
     currentLang = currentLang === 'en' ? 'fr' : 'en';
-    localStorage.setItem('lang', currentLang);
-    applyLanguage(currentLang);
+    applyLang(currentLang);
 });
 
-function applyLanguage(lang) {
-    htmlElement.setAttribute('lang', lang);
+function applyLang(lang) {
+    rootEl.setAttribute('lang', lang);
+    localStorage.setItem('karim_lang', lang);
     langLabel.textContent = lang === 'en' ? 'FR' : 'EN';
-    
-    document.querySelectorAll('[data-i18n]').forEach(el => {
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (translations[lang][key]) {
-            el.textContent = translations[lang][key];
+        if (copy[lang][key]) {
+            el.textContent = copy[lang][key];
         }
     });
+
+    updatePuzzleStatus();
 }
+
+// --- 3x3 Sliding Tile Puzzle ---
+const puzzleBoard = document.getElementById('puzzle-board');
+const puzzleReset = document.getElementById('puzzle-reset');
+const puzzleStatus = document.getElementById('puzzle-status');
+
+const goalState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+let tiles = [1, 2, 3, 4, 5, 6, 7, 0, 8]; // 1 move away or shuffled
+
+function shuffleTiles() {
+    tiles = [...goalState];
+    let emptyIdx = 8;
+    let previousEmpty = -1;
+
+    for (let step = 0; step < 36; step++) {
+        const neighbors = getNeighbors(emptyIdx).filter((n) => n !== previousEmpty);
+        const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
+        [tiles[emptyIdx], tiles[pick]] = [tiles[pick], tiles[emptyIdx]];
+        previousEmpty = emptyIdx;
+        emptyIdx = pick;
+    }
+
+    if (isSolved()) {
+        shuffleTiles();
+        return;
+    }
+
+    solvedFlag = false;
+    renderBoard();
+    updatePuzzleStatus();
+}
+
+function getNeighbors(idx) {
+    const row = Math.floor(idx / 3);
+    const col = idx % 3;
+    const result = [];
+
+    if (row > 0) result.push(idx - 3);
+    if (row < 2) result.push(idx + 3);
+    if (col > 0) result.push(idx - 1);
+    if (col < 2) result.push(idx + 1);
+
+    return result;
+}
+
+function isSolved() {
+    return goalState.every((val, idx) => tiles[idx] === val);
+}
+
+function updatePuzzleStatus() {
+    if (!puzzleStatus) return;
+    puzzleStatus.textContent = solvedFlag
+        ? copy[currentLang].puzzle_solved
+        : copy[currentLang].puzzle_hint;
+}
+
+function renderBoard() {
+    puzzleBoard.innerHTML = '';
+    const emptyIdx = tiles.indexOf(0);
+    const movableSet = new Set(getNeighbors(emptyIdx));
+
+    tiles.forEach((value, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile-btn';
+
+        if (value === 0) {
+            btn.classList.add('empty-tile');
+            btn.setAttribute('aria-label', 'Empty tile');
+        } else {
+            btn.textContent = String(value);
+            btn.addEventListener('click', () => {
+                if (!movableSet.has(idx)) return;
+                [tiles[emptyIdx], tiles[idx]] = [tiles[idx], tiles[emptyIdx]];
+                solvedFlag = isSolved();
+                renderBoard();
+                updatePuzzleStatus();
+            });
+        }
+
+        puzzleBoard.appendChild(btn);
+    });
+}
+
+puzzleReset.addEventListener('click', shuffleTiles);
+renderBoard();
+updatePuzzleStatus();
