@@ -1,111 +1,397 @@
+
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karim — Web Developer & Founder of ZIRLEX</title>
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Karim — Software Developer. Building thoughtful digital experiences.">
+    <title>Karim — Software Developer</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="page-wrapper">
-        <!-- Top Minimal Bar -->
-        <header class="topbar">
-            <a href="#top" class="brand-mark">karim.dev</a>
+    <div class="noise"></div>
 
-            <div class="toolbar-actions">
-                <button id="lang-toggle" class="tool-btn" type="button" aria-label="Switch language">
-                    <span id="lang-label">FR</span>
-                </button>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#home" class="logo">Karim<span>.</span></a>
 
-                <button id="theme-toggle" class="tool-btn icon-only" type="button" aria-label="Toggle light and dark theme">
-                    <!-- Sun icon (visible in dark mode) -->
-                    <svg id="sun-icon" style="display: none;" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                    <!-- Moon icon (visible in light mode) -->
-                    <svg id="moon-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
+            <div class="nav-links" id="navLinks">
+                <a href="#problems" data-i18n="navProblems">Problems</a>
+                <a href="#process" data-i18n="navProcess">Process</a>
+                <a href="#work" data-i18n="navWork">Work</a>
+                <a href="#stack" data-i18n="navStack">Stack</a>
+                <a href="#about" data-i18n="navAbout">About</a>
+                <a href="#contact" data-i18n="navContact">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="language-btn" id="languageBtn" aria-label="Change language">FR</button>
+                <a href="#contact" class="nav-contact" data-i18n="navTalk">Let's talk ↗</a>
+                <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
                 </button>
             </div>
-        </header>
+        </nav>
+    </header>
 
-        <main id="top">
-            <!-- Intro / Profile Header -->
-            <section class="intro-block">
-                <div class="profile-row">
-                    <img src="avatar.jpg" alt="Karim portrait" class="profile-avatar">
-                    <div class="profile-meta">
-                        <h1 class="display-name" data-i18n="name_heading">Karim</h1>
-                        <p class="role-line" data-i18n="role_line">Web Developer & Founder of ZIRLEX</p>
-                        <nav class="inline-nav">
-                            <a href="#about" data-i18n="nav_about">About</a>
-                            <span>/</span>
-                            <a href="#projects" data-i18n="nav_projects">Projects</a>
-                            <span>/</span>
-                            <a href="#contact" data-i18n="nav_contact">Contact</a>
-                        </nav>
+    <main>
+
+        <!-- Hero -->
+        <section class="hero container" id="home">
+
+            <div class="hero-top">
+                <div class="availability">
+                    <span class="status-dot"></span>
+                    <span data-i18n="available">AVAILABLE FOR NEW PROJECTS</span>
+                </div>
+                <span class="hero-location" data-i18n="location">BASED IN ALGERIA · WORKING WORLDWIDE</span>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="eyebrow" data-i18n="heroEyebrow">SOFTWARE DEVELOPER / DIGITAL CREATOR</p>
+
+                    <h1>
+                        <span data-i18n="heroHello">Hello, I'm</span>
+                        <span class="hero-name">Karim<span class="dot">.</span></span>
+                    </h1>
+
+                    <p class="hero-description" data-i18n="heroDescription">
+                        I build digital experiences with a focus on clean design,
+                        thoughtful details and meaningful functionality.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#work" class="button button-light">
+                            <span data-i18n="explore">Explore my work</span>
+                            <span>↘</span>
+                        </a>
+                        <a href="#about" class="button button-outline" data-i18n="moreAbout">
+                            More about me
+                        </a>
                     </div>
                 </div>
-            </section>
 
-            <!-- 01. About & Interactive Mini Puzzle -->
-            <section id="about" class="doc-section">
-                <div class="section-label" data-i18n="sec_about">01. About Me</div>
-
-                <div class="prose-block">
-                    <p class="quote-line" data-i18n="about_p1">&gt; I build web applications, tailored websites, and practical digital tools with a focus on clarity, speed, and real-world utility.</p>
-                    <p data-i18n="about_p2">Through ZIRLEX, I work on web development, bots, and AI-driven workflows while continuously sharpening my engineering skills across frontend craft and Python.</p>
-                    <p data-i18n="about_p3">Outside of shipping code, I spend time training, studying, and testing ideas from scratch.</p>
-                </div>
-
-                <!-- Interactive 3x3 Sliding Tile Mini-Challenge -->
-                <div class="puzzle-widget" aria-label="Interactive tile puzzle">
-                    <div class="puzzle-header">
-                        <span class="puzzle-title" data-i18n="puzzle_label">Quick logic check — order 1 to 8</span>
-                        <button id="puzzle-reset" class="mini-action" type="button" data-i18n="puzzle_shuffle">Shuffle</button>
+                <div class="hero-image-wrapper">
+                    <div class="image-frame">
+                        <img src="src/me.jpg" alt="Portrait of Karim">
                     </div>
-                    <div id="puzzle-board" class="puzzle-board"></div>
-                    <div id="puzzle-status" class="puzzle-status" data-i18n="puzzle_hint">Tap a tile next to the empty space to slide it.</div>
+                    <div class="image-caption">
+                        <span data-i18n="imageCaption">THE PERSON BEHIND THE CODE</span>
+                        <span>01 / 01</span>
+                    </div>
+                    <div class="image-decoration"></div>
                 </div>
-            </section>
+            </div>
 
-            <!-- 02. Projects (Editorial List Style) -->
-            <section id="projects" class="doc-section">
-                <div class="section-label" data-i18n="sec_projects">02. Projects</div>
+            <div class="hero-bottom">
+                <span data-i18n="scroll">SCROLL TO EXPLORE</span>
+                <div class="scroll-line"></div>
+                <span>01 — 06</span>
+            </div>
+        </section>
 
-                <div class="editorial-list">
-                    <!-- Project 1 -->
-                    <article class="editorial-item">
-                        <div class="item-head">
-                            <h2 class="item-title" data-i18n="p1_title">Vocational Training Centers Platform</h2>
-                            <div class="item-links">
-                                <a href="#YOUR_VOCATIONAL_LINK" target="_blank" rel="noopener noreferrer" data-i18n="link_demo">Live / Link</a>
-                                <span>·</span>
-                                <a href="#YOUR_VOCATIONAL_CODE" target="_blank" rel="noopener noreferrer" data-i18n="link_code">Code</a>
-                            </div>
+        <!-- Introduction -->
+        <section class="intro section container">
+            <div class="section-label">
+                <span>01 /</span>
+                <span data-i18n="introLabel">INTRODUCTION</span>
+            </div>
+
+            <div class="intro-content">
+                <h2 data-i18n="introTitle">
+                    Turning ideas into digital experiences, one line of code at a time.
+                </h2>
+                <p data-i18n="introDescription">
+                    I am a developer interested in building useful, modern and
+                    visually thoughtful websites. I believe great digital
+                    experiences come from the balance between design,
+                    functionality and attention to detail.
+                </p>
+            </div>
+        </section>
+
+        <!-- Problems -->
+        <section class="section container" id="problems">
+            <div class="section-heading">
+                <div class="section-label">
+                    <span>02 /</span>
+                    <span data-i18n="problemsLabel">WHAT I FOCUS ON</span>
+                </div>
+                <h2 data-i18n="problemsTitle">Good design should solve real problems.</h2>
+                <p data-i18n="problemsDescription">
+                    Digital experiences should be more than just attractive.
+                    They should make things easier, clearer and more accessible.
+                </p>
+            </div>
+
+            <div class="problem-grid">
+                <article class="problem-card">
+                    <span class="card-number">01</span>
+                    <span class="card-icon">↗</span>
+                    <h3 data-i18n="problem1Title">Digital Presence</h3>
+                    <p data-i18n="problem1Text">
+                        Helping ideas and businesses establish a clear and
+                        professional online presence.
+                    </p>
+                    <span class="card-bottom" data-i18n="problem1Tag">WEB EXPERIENCE</span>
+                </article>
+
+                <article class="problem-card">
+                    <span class="card-number">02</span>
+                    <span class="card-icon">⌘</span>
+                    <h3 data-i18n="problem2Title">User Experience</h3>
+                    <p data-i18n="problem2Text">
+                        Creating interfaces that feel natural, intuitive
+                        and easy to navigate.
+                    </p>
+                    <span class="card-bottom" data-i18n="problem2Tag">USABILITY</span>
+                </article>
+
+                <article class="problem-card">
+                    <span class="card-number">03</span>
+                    <span class="card-icon">◈</span>
+                    <h3 data-i18n="problem3Title">Responsive Design</h3>
+                    <p data-i18n="problem3Text">
+                        Building layouts that adapt smoothly to different
+                        screens and devices.
+                    </p>
+                    <span class="card-bottom" data-i18n="problem3Tag">ACCESSIBILITY</span>
+                </article>
+
+                <article class="problem-card">
+                    <span class="card-number">04</span>
+                    <span class="card-icon">⌁</span>
+                    <h3 data-i18n="problem4Title">Continuous Improvement</h3>
+                    <p data-i18n="problem4Text">
+                        Learning, experimenting and refining every detail
+                        to create better digital products.
+                    </p>
+                    <span class="card-bottom" data-i18n="problem4Tag">GROWTH</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Process -->
+        <section class="section container" id="process">
+            <div class="section-heading">
+                <div class="section-label">
+                    <span>03 /</span>
+                    <span data-i18n="processLabel">MY PROCESS</span>
+                </div>
+                <h2 data-i18n="processTitle">From an idea to a finished experience.</h2>
+                <p data-i18n="processDescription">
+                    A simple approach that keeps every project organized
+                    and focused.
+                </p>
+            </div>
+
+            <div class="process-list">
+                <article class="process-item">
+                    <span class="process-number">01</span>
+                    <div>
+                        <h3 data-i18n="step1Title">Understanding</h3>
+                        <p data-i18n="step1Text">Understanding the idea, goals and the people who will use the product.</p>
+                    </div>
+                    <span class="process-symbol">↘</span>
+                </article>
+
+                <article class="process-item">
+                    <span class="process-number">02</span>
+                    <div>
+                        <h3 data-i18n="step2Title">Planning & Design</h3>
+                        <p data-i18n="step2Text">Organizing the structure and shaping the visual direction.</p>
+                    </div>
+                    <span class="process-symbol">↘</span>
+                </article>
+
+                <article class="process-item">
+                    <span class="process-number">03</span>
+                    <div>
+                        <h3 data-i18n="step3Title">Development</h3>
+                        <p data-i18n="step3Text">Turning the design into a functional and responsive website.</p>
+                    </div>
+                    <span class="process-symbol">↘</span>
+                </article>
+
+                <article class="process-item">
+                    <span class="process-number">04</span>
+                    <div>
+                        <h3 data-i18n="step4Title">Testing & Refinement</h3>
+                        <p data-i18n="step4Text">Testing different screens, fixing issues and improving details.</p>
+                    </div>
+                    <span class="process-symbol">↘</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Work -->
+        <section class="section container" id="work">
+            <div class="section-heading">
+                <div class="section-label">
+                    <span>04 /</span>
+                    <span data-i18n="workLabel">SELECTED WORK</span>
+                </div>
+                <h2 data-i18n="workTitle">Ideas are better when they become real.</h2>
+                <p data-i18n="workDescription">
+                    A space for selected projects, experiments and things I build.
+                </p>
+            </div>
+
+            <div class="work-empty">
+                <span class="work-empty-icon">✳</span>
+                <h3 data-i18n="workEmptyTitle">More work coming soon.</h3>
+                <p data-i18n="workEmptyText">
+                    New projects and experiments will be featured here.
+                </p>
+                <span class="work-empty-label">IN PROGRESS — 2026</span>
+            </div>
+        </section>
+
+        <!-- Stack -->
+        <section class="section container" id="stack">
+            <div class="section-heading">
+                <div class="section-label">
+                    <span>05 /</span>
+                    <span data-i18n="stackLabel">TECH STACK</span>
+                </div>
+                <h2 data-i18n="stackTitle">Tools I use to bring ideas to life.</h2>
+                <p data-i18n="stackDescription">
+                    Technologies I work with and continue to explore.
+                </p>
+            </div>
+
+            <div class="stack-grid">
+                <div class="stack-item">
+                    <span class="stack-icon">5</span>
+                    <span>HTML5</span>
+                    <small>STRUCTURE</small>
+                </div>
+                <div class="stack-item">
+                    <span class="stack-icon">3</span>
+                    <span>CSS3</span>
+                    <small>STYLING</small>
+                </div>
+                <div class="stack-item">
+                    <span class="stack-icon">JS</span>
+                    <span>JavaScript</span>
+                    <small>INTERACTIVITY</small>
+                </div>
+                <div class="stack-item">
+                    <span class="stack-icon">Py</span>
+                    <span>Python</span>
+                    <small>PROGRAMMING</small>
+                </div>
+                <div class="stack-item">
+                    <span class="stack-icon">⌘</span>
+                    <span>Git</span>
+                    <small>VERSION CONTROL</small>
+                </div>
+                <div class="stack-item">
+                    <span class="stack-icon">GH</span>
+                    <span>GitHub</span>
+                    <small>COLLABORATION</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Journey -->
+        <section class="section container" id="about">
+            <div class="section-heading">
+                <div class="section-label">
+                    <span>06 /</span>
+                    <span data-i18n="aboutLabel">ABOUT & JOURNEY</span>
+                </div>
+                <h2 data-i18n="aboutTitle">Always curious. Always building.</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-main">
+                    <p class="about-big" data-i18n="aboutBig">
+                        I believe progress is built through curiosity,
+                        consistency and the courage to create.
+                    </p>
+                    <p data-i18n="aboutText">
+                        My journey in technology is driven by a passion
+                        for learning how things work and turning that
+                        knowledge into real projects. Every challenge
+                        is an opportunity to improve.
+                    </p>
+                </div>
+
+                <div class="journey">
+                    <div class="journey-item">
+                        <span>01</span>
+                        <div>
+                            <h3 data-i18n="journey1Title">The Beginning</h3>
+                            <p data-i18n="journey1Text">Discovering programming and the world of technology.</p>
                         </div>
-                        <p class="item-desc" data-i18n="p1_desc">Web platform built for vocational training centers to present programs, specializations, schedules, and student information in a structured, mobile-ready interface.</p>
-                        <div class="stack-row">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>Responsive</span>
+                    </div>
+                    <div class="journey-item">
+                        <span>02</span>
+                        <div>
+                            <h3 data-i18n="journey2Title">Learning by Building</h3>
+                            <p data-i18n="journey2Text">Practicing through personal projects and experiments.</p>
                         </div>
-                    </article>
+                    </div>
+                    <div class="journey-item">
+                        <span>03</span>
+                        <div>
+                            <h3 data-i18n="journey3Title">What's Next</h3>
+                            <p data-i18n="journey3Text">Expanding my skills and building more meaningful products.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                    <!-- Project 2 -->
-                    <article class="editorial-item
- 
+        <!-- Contact -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <div class="section-label">
+                    <span>07 /</span>
+                    <span data-i18n="contactLabel">GET IN TOUCH</span>
+                </div>
+
+                <div class="contact-content">
+                    <p class="eyebrow" data-i18n="contactEyebrow">HAVE AN IDEA?</p>
+                    <h2 data-i18n="contactTitle">Let's make something meaningful.</h2>
+                    <p data-i18n="contactDescription">
+                        Have a project, an opportunity or simply want to connect?
+                        I'd be happy to hear from you.
+                    </p>
+
+                    <a href="mailto:YOUR_EMAIL@example.com" class="contact-button">
+                        <span data-i18n="contactButton">Get in touch</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="contact-footer">
+                    <span data-i18n="footerLocation">BASED IN ALGERIA</span>
+                    <span data-i18n="footerAvailability">OPEN TO NEW OPPORTUNITIES</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer container">
+        <a href="#home" class="logo">Karim<span>.</span></a>
+        <p>© <span id="year"></span> Karim. <span data-i18n="rights">All rights reserved.</span></p>
+        <a href="#home" class="back-top" data-i18n="backTop">BACK TO TOP ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
