@@ -48,18 +48,20 @@ function Rope({ t }) {
   const box = useRef();
   useEffect(() => {
     const el = box.current, cv = el.querySelector("canvas"), badge = el.querySelector(".badge"), ctx = cv.getContext("2d");
-    const dpr = Math.min(devicePixelRatio || 1, 2), N = 12, AY = -24;
-    let W, H, Hc, Lr, Ls, P = [], B, drag = false, fv = 0.4, m = { x: 0, y: 0 }, raf, tm = 0;
+    const dpr = Math.min(devicePixelRatio || 1, 2), N = 12, AY = -24, S = 30;
+    let W, H, Hc, Lr, Ls, P = [], T, B, drag = false, fv = 0.4, m = { x: 0, y: 0 }, raf, tm = 0;
     const init = () => {
       const r = el.getBoundingClientRect(); W = r.width; H = r.height; Hc = badge.offsetHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      Lr = Math.max(110, H - Hc - 70); Ls = Lr / (N - 1);
-      P = Array.from({ length: N }, (_, i) => { const x = W / 2 + i * 5, y = AY + i * Ls; return { x, y, px: x - 3, py: y, w: i ? 1 : 0 }; });
-      const T = P[N - 1]; B = { x: T.x, y: T.y + Hc, px: T.x - 7, py: T.y + Hc, w: 0.3 };
+      Lr = Math.max(130, H - Hc - 70); Ls = (Lr - S) / (N - 1);
+      P = Array.from({ length: N }, (_, i) => { const x = W / 2 + i * 4, y = AY + i * Ls; return { x, y, px: x - 3, py: y, w: i ? 1 : 0 }; });
+      const R = P[N - 1];
+      T = { x: R.x, y: R.y + S, px: R.x - 3, py: R.y + S, w: 1 };
+      B = { x: T.x, y: T.y + Hc, px: T.x - 7, py: T.y + Hc, w: 0.3 };
     };
     const local = (e) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     const down = (e) => {
-      const q = local(e), T = P[N - 1], vx = B.x - T.x, vy = B.y - T.y;
+      const q = local(e), vx = B.x - T.x, vy = B.y - T.y;
       fv = Math.max(0.1, Math.min(0.9, ((q.x - T.x) * vx + (q.y - T.y) * vy) / (Hc * Hc)));
       drag = true; m = q; badge.setPointerCapture(e.pointerId);
     };
@@ -75,10 +77,10 @@ function Rope({ t }) {
     };
     const step = () => {
       tm += 0.016;
-      const pts = P.concat(B), R = Lr + fv * Hc;
+      const R = P[N - 1], pts = P.concat(T, B), reach = Lr + fv * Hc;
       if (drag) {
         let dx = m.x - W / 2, dy = m.y - AY; const d = Math.hypot(dx, dy);
-        if (d > R) { dx *= R / d; dy *= R / d; }
+        if (d > reach) { dx *= reach / d; dy *= reach / d; }
         m = { x: Math.max(30, Math.min(W - 30, W / 2 + dx)), y: AY + dy };
       } else B.x += Math.sin(tm * 0.8) * 0.03;
       for (let s = 0; s < 2; s++) {
@@ -86,16 +88,19 @@ function Rope({ t }) {
         for (let k = 0; k < 16; k++) {
           P[0].x = W / 2; P[0].y = AY;
           for (let i = 0; i < N - 1; i++) solve(P[i], P[i + 1], Ls);
-          solve(P[N - 1], B, Hc);
-          if (drag) { const T = P[N - 1], dx = m.x - (T.x + (B.x - T.x) * fv), dy = m.y - (T.y + (B.y - T.y) * fv); T.x += dx; T.y += dy; B.x += dx; B.y += dy; }
+          solve(R, T, S); solve(T, B, Hc);
+          const d = Math.hypot(B.x - T.x, B.y - T.y) || 1;
+          R.x += (T.x - ((B.x - T.x) / d) * S - R.x) * 0.5; R.y += (T.y - ((B.y - T.y) / d) * S - R.y) * 0.5;
+          if (drag) { const dx = m.x - (T.x + (B.x - T.x) * fv), dy = m.y - (T.y + (B.y - T.y) * fv); T.x += dx; T.y += dy; B.x += dx; B.y += dy; }
         }
       }
-      const T = P[N - 1], ang = -Math.atan2(B.x - T.x, B.y - T.y);
+      const ang = -Math.atan2(B.x - T.x, B.y - T.y), L2 = Math.hypot(B.x - T.x, B.y - T.y) || 1;
+      const ex = T.x - ((B.x - T.x) / L2) * 12, ey = T.y - ((B.y - T.y) / L2) * 12;
       badge.style.transform = `translate(${T.x - badge.offsetWidth / 2}px,${T.y}px) rotate(${ang}rad)`;
       ctx.clearRect(0, 0, W, H); ctx.lineCap = "round"; ctx.lineJoin = "round";
       ctx.beginPath(); ctx.moveTo(P[0].x, P[0].y);
       for (let i = 1; i < N - 1; i++) ctx.quadraticCurveTo(P[i].x, P[i].y, (P[i].x + P[i + 1].x) / 2, (P[i].y + P[i + 1].y) / 2);
-      ctx.lineTo(T.x, T.y);
+      ctx.lineTo(R.x, R.y); ctx.lineTo(ex, ey);
       ctx.strokeStyle = "#17140f22"; ctx.lineWidth = 8; ctx.stroke();
       ctx.strokeStyle = "#17140F"; ctx.lineWidth = 4; ctx.stroke();
       ctx.strokeStyle = "#F6F2EA"; ctx.setLineDash([4, 9]); ctx.stroke(); ctx.setLineDash([]);
